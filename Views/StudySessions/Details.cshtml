@@ -1,0 +1,30 @@
+@model LernPlaner.Models.StudySession
+
+@{
+    ViewData["Title"] = "Lerneinheit-Details";
+}
+
+<h1>Lerneinheit-Details</h1>
+
+<div class="card col-md-6 mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Datum</dt>
+            <dd class="col-sm-8">@Model.Date.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">Dauer</dt>
+            <dd class="col-sm-8">@Model.DurationMinutes Minuten</dd>
+
+            <dt class="col-sm-4">Thema</dt>
+            <dd class="col-sm-8">@Model.Topic?.Title</dd>
+
+            <dt class="col-sm-4">Kurs</dt>
+            <dd class="col-sm-8">@Model.Topic?.Course?.Name</dd>
+        </dl>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Bearbeiten</a>
+    <a asp-action="Index" class="btn btn-secondary">Zurück zur Liste</a>
+</div>

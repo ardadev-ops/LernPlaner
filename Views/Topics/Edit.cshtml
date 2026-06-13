@@ -1,0 +1,46 @@
+@model LernPlaner.Models.Topic
+
+@{
+    ViewData["Title"] = "Thema bearbeiten";
+}
+
+<h1>Thema bearbeiten</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="control-label">Titel</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Difficulty" class="control-label">Schwierigkeit (1–5)</label>
+                <input asp-for="Difficulty" class="form-control" type="number" min="1" max="5" />
+                <span asp-validation-for="Difficulty" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CourseId" class="control-label">Kurs</label>
+                @* Der aktuell zugewiesene Kurs ist bereits vorausgewählt (drittes Arg in SelectList) *@
+                <select asp-for="CourseId" asp-items="ViewBag.Courses" class="form-control">
+                    <option value="">-- Kurs wählen --</option>
+                </select>
+                <span asp-validation-for="CourseId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Speichern" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Abbrechen</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

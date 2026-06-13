@@ -1,0 +1,45 @@
+@model LernPlaner.Models.StudySession
+
+@{
+    ViewData["Title"] = "Lerneinheit bearbeiten";
+}
+
+<h1>Lerneinheit bearbeiten</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Date" class="control-label">Datum</label>
+                <input asp-for="Date" class="form-control" type="date" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DurationMinutes" class="control-label">Dauer (Minuten)</label>
+                <input asp-for="DurationMinutes" class="form-control" type="number" min="1" max="480" />
+                <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="TopicId" class="control-label">Thema</label>
+                <select asp-for="TopicId" asp-items="ViewBag.Topics" class="form-control">
+                    <option value="">-- Thema wählen (nur aktive Kurse) --</option>
+                </select>
+                <span asp-validation-for="TopicId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Speichern" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Abbrechen</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

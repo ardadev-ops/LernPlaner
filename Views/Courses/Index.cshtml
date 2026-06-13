@@ -1,0 +1,39 @@
+@model IEnumerable<LernPlaner.Models.Course>
+
+@{
+    ViewData["Title"] = "Meine Kurse";
+}
+
+<h1>Meine Kurse</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Kurs erstellen</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Fach</th>
+            <th>Prüfungsdatum</th>
+            <th>Aktiv</th>
+            <th>Aktionen</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Subject</td>
+                <td>@item.ExamDate.ToShortDateString()</td>
+                <td>@(item.IsActive ? "✓ Ja" : "— Nein")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Bearbeiten</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Löschen</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

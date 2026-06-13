@@ -1,0 +1,35 @@
+@model LernPlaner.Models.StudySession
+
+@{
+    ViewData["Title"] = "Lerneinheit löschen";
+}
+
+<h1>Lerneinheit löschen</h1>
+
+<div class="alert alert-danger">
+    <h4>Möchten Sie diese Lerneinheit wirklich löschen?</h4>
+    <p>Diese Aktion kann nicht rückgängig gemacht werden.</p>
+</div>
+
+<div class="card col-md-6 mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Datum</dt>
+            <dd class="col-sm-8">@Model.Date.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">Dauer</dt>
+            <dd class="col-sm-8">@Model.DurationMinutes Minuten</dd>
+
+            <dt class="col-sm-4">Thema</dt>
+            <dd class="col-sm-8">@Model.Topic?.Title</dd>
+        </dl>
+    </div>
+</div>
+
+<div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Ja, löschen" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Nein, abbrechen</a>
+    </form>
+</div>

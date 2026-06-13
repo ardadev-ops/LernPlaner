@@ -1,0 +1,35 @@
+@model LernPlaner.Models.Topic
+
+@{
+    ViewData["Title"] = "Thema löschen";
+}
+
+<h1>Thema löschen</h1>
+
+<div class="alert alert-danger">
+    <h4>Möchten Sie dieses Thema wirklich löschen?</h4>
+    <p>Diese Aktion kann nicht rückgängig gemacht werden.</p>
+</div>
+
+<div class="card col-md-6 mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Titel</dt>
+            <dd class="col-sm-8">@Model.Title</dd>
+
+            <dt class="col-sm-4">Schwierigkeit</dt>
+            <dd class="col-sm-8">@Model.Difficulty</dd>
+
+            <dt class="col-sm-4">Kurs</dt>
+            <dd class="col-sm-8">@Model.Course?.Name</dd>
+        </dl>
+    </div>
+</div>
+
+<div>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Ja, löschen" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Nein, abbrechen</a>
+    </form>
+</div>
