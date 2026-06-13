@@ -1,0 +1,36 @@
+@model LernPlaner.Models.Course
+
+@{
+    ViewData["Title"] = "Kurs löschen";
+}
+
+<h1>Kurs löschen</h1>
+
+<div class="alert alert-danger">
+    <h4>Möchten Sie diesen Kurs wirklich löschen?</h4>
+    <p>Diese Aktion kann nicht rückgängig gemacht werden.</p>
+</div>
+
+<div class="card col-md-6 mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Name</dt>
+            <dd class="col-sm-8">@Model.Name</dd>
+
+            <dt class="col-sm-4">Fach</dt>
+            <dd class="col-sm-8">@Model.Subject</dd>
+
+            <dt class="col-sm-4">Prüfungsdatum</dt>
+            <dd class="col-sm-8">@Model.ExamDate.ToShortDateString()</dd>
+        </dl>
+    </div>
+</div>
+
+<div>
+    @* Löschen MUSS ein POST sein — GET-Requests können durch Crawler oder Bookmarks ausgelöst werden *@
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Ja, löschen" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Nein, abbrechen</a>
+    </form>
+</div>

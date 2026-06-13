@@ -1,0 +1,52 @@
+@model LernPlaner.Models.Course
+
+@{
+    ViewData["Title"] = "Kurs erstellen";
+}
+
+<h1>Kurs erstellen</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        @* asp-action="Create" → sendet Formular an POST: Courses/Create *@
+        <form asp-action="Create">
+            @* Zeigt Fehler die nicht zu einem bestimmten Feld gehören *@
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label">Name</label>
+                <input asp-for="Name" class="form-control" />
+                @* asp-validation-for zeigt Fehler für dieses einzelne Feld *@
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Subject" class="control-label">Fach</label>
+                <input asp-for="Subject" class="form-control" />
+                <span asp-validation-for="Subject" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ExamDate" class="control-label">Prüfungsdatum</label>
+                @* type="date" zeigt einen Datumspicker im Browser *@
+                <input asp-for="ExamDate" class="form-control" type="date" />
+                <span asp-validation-for="ExamDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3 form-check">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label">Aktiv</label>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Erstellen" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Abbrechen</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@* Clientseitige Validierung (sofortige Fehlermeldungen ohne Server-Roundtrip) *@
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

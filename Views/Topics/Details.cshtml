@@ -1,0 +1,27 @@
+@model LernPlaner.Models.Topic
+
+@{
+    ViewData["Title"] = "Thema-Details";
+}
+
+<h1>Thema-Details</h1>
+
+<div class="card col-md-6 mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Titel</dt>
+            <dd class="col-sm-8">@Model.Title</dd>
+
+            <dt class="col-sm-4">Schwierigkeit</dt>
+            <dd class="col-sm-8">@Model.Difficulty / 5</dd>
+
+            <dt class="col-sm-4">Kurs</dt>
+            <dd class="col-sm-8">@Model.Course?.Name</dd>
+        </dl>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Bearbeiten</a>
+    <a asp-action="Index" class="btn btn-secondary">Zurück zur Liste</a>
+</div>

@@ -1,0 +1,30 @@
+@model LernPlaner.Models.Course
+
+@{
+    ViewData["Title"] = "Kursdetails";
+}
+
+<h1>Kursdetails</h1>
+
+<div class="card col-md-6 mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Name</dt>
+            <dd class="col-sm-8">@Model.Name</dd>
+
+            <dt class="col-sm-4">Fach</dt>
+            <dd class="col-sm-8">@Model.Subject</dd>
+
+            <dt class="col-sm-4">Prüfungsdatum</dt>
+            <dd class="col-sm-8">@Model.ExamDate.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">Aktiv</dt>
+            <dd class="col-sm-8">@(Model.IsActive ? "Ja" : "Nein")</dd>
+        </dl>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Bearbeiten</a>
+    <a asp-action="Index" class="btn btn-secondary">Zurück zur Liste</a>
+</div>
